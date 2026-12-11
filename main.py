@@ -1,6 +1,6 @@
 import turtle as trtl
 from random import randint as rng
-from time import sleep as wait # lol
+from time import sleep as wait # lol, bro live share is so trash 
 
 screen = trtl.Screen()
 
@@ -20,26 +20,28 @@ clicker = trtl.Turtle()
 clicker.up()
 clicker.ht()
 clicker.speed(0)
-clicker.shapesize(0.1,0.1)
+clicker.shapesize(8,8)
+# clicker.shape('circle')
 clicker.shape('cat.gif') #test
-
+# creates the turtle image
 coins_display = trtl.Turtle()
 coins_display.up()
 coins_display.ht()
 coins_display.speed(0)
 coins_display.goto(-screen.window_width()/2 + 10,0)
 
+# shop ui
 shop_button = trtl.Turtle()
 shop_button.up()
 shop_button.speed(0)
 shop_button.shape('shop.gif')
-shop_button.shapesize(0.1,0.1)
+shop_button.shapesize(2,10)
 shop_button.goto(-screen.window_width()/2 + 10, -20)
 
-def display_main():
+def display_main(): #shows the main menu
     clicker.st()
     # shop_button.ht()
-def display_shop():
+def display_shop(): # shows the shop menu
     # shop_button.st()
     clicker.ht()
 
@@ -75,8 +77,8 @@ def open_egg(eggID: str):
             print("You Bought a Starter Egg!")
             roll = rng(1, 100)
 
-            # wait_for_hatch()
-            # imma make thi 75/25 ok say oki again im nuking this code 💀💀💀💀💀
+            wait_for_hatch()
+            # imma make thi 75/25 ok say oki again im nuking this code 💀💀💀💀💀 WTF
             if roll <= 75:
                 print("You hatched a Dog.")
                 # coins += 10
@@ -88,6 +90,7 @@ def open_egg(eggID: str):
                 inventory.append("Cat")
                 coinMulti += 0.6
         elif eggID == 'Normal':
+            
             coinsPerClick += 1.2
             print( "You Bought a Normal Egg! It contains a moderate amount of coins.")
         elif eggID == 'Golden':
@@ -103,11 +106,11 @@ def open_egg(eggID: str):
             coinsPerClick += 100
             print( "You Bought a Diamond Egg! It contains a rare and valuable item.")
 
-def update_coins_display():
+def update_coins_display(): # update the amount of coins you have
     coins_display.clear()
     coins_display.write(f"coins: {int(coins)}", font=("Arial", 16, "normal"))
 
-def addcoins(x,y):
+def addcoins(x,y): # add coins when you click, additional multipliers from the pet are also facore
     global coins
     coins += coinsPerClick * coinMulti
     update_coins_display()
@@ -117,14 +120,22 @@ def shop_button_click(x,y):
     global currentMenu
 
     # setting the current menu state back and forth between main and shop and updating
-    if currentMenu == "main":
+    if currentMenu == "main" or currentMenu == "inventory":
         currentMenu = "shop"
     elif currentMenu == "shop":
         currentMenu = "main"
     update_display()
 shop_button.onclick(shop_button_click)
 
+def inventory_button_click(x,y):
+    global currentMenu
 
+    # setting the current menu state back and forth between main and shop and updating
+    if currentMenu == "main" or currentMenu == "shop":
+        currentMenu = "inventory"
+    elif currentMenu == "inventory":
+        currentMenu = "main"
+    update_display()
 
 # display all ui
 update_coins_display()
