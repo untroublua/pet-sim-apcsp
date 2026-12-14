@@ -1,6 +1,8 @@
 from turtle import Turtle
 from collections import Counter as count_pets
 
+from fonts import SMALL_FONT
+
 # Constants
 FONT = ("Arial", 12, "bold")
 
@@ -40,7 +42,7 @@ def show_inventory():
         text += "\n" # newline for each egg
     # print(text)
     inventory_turtle.clear()
-    inventory_turtle.write(text, align="center", font=FONT)
+    inventory_turtle.write(text, align="center", font=SMALL_FONT)
 
 def hide_inventory():
     inventory_turtle.clear()

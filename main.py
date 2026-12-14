@@ -2,6 +2,7 @@ from turtle import Turtle, Screen
 from random import randint as rng
 from time import sleep as wait # lol, bro live share is so trash
 
+from fonts import BIG_FONT, MEDIUM_FONT, SMALL_FONT
 from prices import EGG_PRICES
 from rarity import hatch, PET_STATS
 
@@ -63,16 +64,26 @@ opening_img.ht()
 result_writer = Turtle()
 result_writer.up()
 result_writer.ht()
+result_writer.setx(-40)
 
+
+#status text turtle
+status_writer = Turtle()
+status_writer.up()
+status_writer.ht()
+status_writer.goto(-40, -300)
 # load eggs
 import eggs
 # load inventory
 import inventory
 
 # UI
+def message(text: str):
+    status_writer.write(text, True, "left", MEDIUM_FONT)
+    screen.ontimer(status_writer.clear, 5000)
 def update_coins_display(): # update the amount of coins you have
     coins_display.clear()
-    coins_display.write(f"coins: {int(coins)}", font=("Arial", 16, "normal"))
+    coins_display.write(f"coins: {int(coins)}", font=MEDIUM_FONT)
 def display_main(state: bool): #shows the main menu
     if state:
         clicker.st()
@@ -97,28 +108,34 @@ def display_buttons(state: bool):
         inventory_button.ht()
 
 def update_display():
-    # update_coins_display()
-
     # if the current menu is equal to that menu, it'll be true, and everything else is false
-
     display_main(currentMenu == "main")
     display_inventory(currentMenu == "inventory")
     display_shop(currentMenu == "shop")
-    display_buttons(currentMenu == "none")
+    display_buttons(currentMenu != "none")
 
+OPENING_ANIM_RANGE = 20
 # Opening eggs
 def wait_for_hatch(): # hatch reference?????? durrrrrrrr why am i working with this guy bro ;-; why am i working with u bru ;--------------;
     opening_img.st()
-    for i in range(3):
-        print("Hatching.")
-        opening_img.goto(rng(0, 100) * i, rng(0, 100) * i)
-        wait(0.3)
-        print("Hatching..")
-        opening_img.goto(rng(0, 100) * i, rng(0, 100) * i)
-        wait(0.3)
-        print("Hatching...")
-        opening_img.goto(rng(0, 100) * i, rng(0, 100) * i)
-        wait(0.6)
+    for i in range(40):
+        # print("Hatching.")
+        xOffset, yOffset = 0,0
+        if i < 10:
+            xOffset, yOffset = 0,0
+        elif i < 20:
+            xOffset, yOffset = 30, 70
+        elif i < 30:
+            xOffset, yOffset = -40, -140
+
+        opening_img.goto(rng(-OPENING_ANIM_RANGE, OPENING_ANIM_RANGE) + xOffset, rng(-OPENING_ANIM_RANGE, OPENING_ANIM_RANGE) + yOffset)
+        wait(0)
+        # print("Hatching..")
+        opening_img.goto(rng(-OPENING_ANIM_RANGE, OPENING_ANIM_RANGE) + xOffset, rng(-OPENING_ANIM_RANGE, OPENING_ANIM_RANGE) + yOffset)
+        wait(0)
+        # print("Hatching...")
+        opening_img.goto(rng(-OPENING_ANIM_RANGE, OPENING_ANIM_RANGE) + xOffset, rng(-OPENING_ANIM_RANGE, OPENING_ANIM_RANGE) + yOffset)
+        wait(0)
 
 def open_egg(eggID: str):
     # global coins
@@ -146,7 +163,7 @@ def open_egg(eggID: str):
 
     result_str = f"You rolled a {pet}!"
     print(result_str)
-    result_writer.write(result_str, font=("Arial", 50, "bold"))
+    result_writer.write(result_str, align="center", font=BIG_FONT)
     if type == "multi":
         coinMulti += value - 1
     elif type == "add":
@@ -154,10 +171,17 @@ def open_egg(eggID: str):
 
     wait(2)
     result_writer.clear()
+
+egg_open_debounce = False
+
 for data in eggs.egg_turtles.items():
     id, turtles = data # unpacking tuples into these two variables, same below
     egg_turtle, label_turtle = turtles
     def egg_clicked(x, y, id=id):
+        # debounce
+        global egg_open_debounce
+        if egg_open_debounce: return # we stop the code if the debounce is active
+        egg_open_debounce = True
         # bro this id definition is so dumb,
         # i have to declare the argument variable as the one saved outside lol
         # (atleast u can do this unlike in roblox)
@@ -173,7 +197,11 @@ for data in eggs.egg_turtles.items():
 
             open_egg(id)
         else:
-            print(f"Not enough coins.. {round(coins/price *100)}%")
+            notenough = f"Not enough coins.. {round(coins/price *100)}% there"
+            print(notenough)
+            message(notenough)
+
+        egg_open_debounce = False
     egg_turtle.onclick(egg_clicked)
 
 # Events
@@ -228,6 +256,7 @@ def spin():
 screen.ontimer(spin, 50)
 
 print("Loaded")
+message("Game Loaded!\nClick the pet in the middle to gain coins!")
 
 # boughto ;-; ;-; ;-; ;---------;
 

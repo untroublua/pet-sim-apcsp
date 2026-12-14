@@ -1,11 +1,9 @@
-from struct import unpack
 from turtle import Turtle
 
+from fonts import MEDIUM_FONT, SMALL_FONT
 from prices import EGG_PRICES
 
 # Constants
-FONT = ("Arial", 12, "bold")
-
 EGG_NAMES = ['Starter', 'Normal', 'Golden', 'Mystery', 'Rainbow', 'Sol']
 # Egg turtles
 starterEgg = Turtle()
@@ -110,7 +108,7 @@ def show_eggs():
         id, turtles = data # tuples, same as luau, so they split into these two variables
         egg, label = turtles
         egg.st()
-        label.write(f"{id}\n({EGG_PRICES[id]} Coins)", align="center", font=FONT)
+        label.write(f"{id}\n({EGG_PRICES[id]} Coins)", align="center", font=SMALL_FONT)
 
 def hide_eggs():
     for data in egg_turtles.items():
