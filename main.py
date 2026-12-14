@@ -1,9 +1,6 @@
-import profile
-from traceback import walk_tb
 from turtle import Turtle, Screen
 from random import randint as rng
-from time import sleep as wait
-from unittest import result # lol, bro live share is so trash
+from time import sleep as wait # lol, bro live share is so trash
 
 from prices import EGG_PRICES
 from rarity import hatch, PET_STATS
@@ -102,32 +99,15 @@ def display_buttons(state: bool):
 def update_display():
     # update_coins_display()
 
-    if currentMenu == "main":
-        display_main(True)
-        display_inventory(False)
-        display_shop(False)
-        display_buttons(True)
-    elif currentMenu == "shop":
-        display_main(False)
-        display_inventory(False)
-        display_shop(True)
-        display_buttons(True)
-    elif currentMenu == "inventory":
-        display_main(False)
-        display_inventory(True)
-        display_shop(False)
-        display_buttons(True)
-    elif currentMenu == "none":
-        # opening egg
-        display_main(False)
-        display_inventory(False)
-        display_shop(False)
-        display_buttons(False)
+    # if the current menu is equal to that menu, it'll be true, and everything else is false
+
+    display_main(currentMenu == "main")
+    display_inventory(currentMenu == "inventory")
+    display_shop(currentMenu == "shop")
+    display_buttons(currentMenu == "none")
 
 # Opening eggs
 def wait_for_hatch(): # hatch reference?????? durrrrrrrr why am i working with this guy bro ;-; why am i working with u bru ;--------------;
-
-
     opening_img.st()
     for i in range(3):
         print("Hatching.")

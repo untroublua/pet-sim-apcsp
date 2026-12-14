@@ -1,5 +1,5 @@
 from turtle import Turtle
-from collections import Counter
+from collections import Counter as count_pets
 
 # Constants
 FONT = ("Arial", 12, "bold")
@@ -25,15 +25,20 @@ inventory_turtle.goto(0,0)
 def show_inventory():
     inventory_turtle.clear()
 
+    # this is what we set the displayed text to, it's gonna update
     text = ""
-    counts = Counter(inventory)
+
+    # this function displays the amt of each pet in the inventory
+    counts = count_pets(inventory)
     # index through the pet indexes (so the eggs)
     for egg, pets in PETS.items():
+        # newline EGG_NAME |
         text += f"\n{egg} | "
         for pet in pets:
+            # list of pet name: pet amount
             text += f"{pet}: {counts[pet]}, "
-        text += "\n"
-    print(text)
+        text += "\n" # newline for each egg
+    # print(text)
     inventory_turtle.clear()
     inventory_turtle.write(text, align="center", font=FONT)
 
