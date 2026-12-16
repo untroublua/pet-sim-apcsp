@@ -1,3 +1,4 @@
+# prices of each egg
 EGG_PRICES = {
     'Starter': 10,
     'Normal': 550,

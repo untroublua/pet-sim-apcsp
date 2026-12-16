@@ -1,6 +1,6 @@
 from turtle import Turtle
 
-from fonts import MEDIUM_FONT, SMALL_FONT
+from fonts import SMALL_FONT
 from prices import EGG_PRICES
 
 # Constants
@@ -93,7 +93,7 @@ mysteryLabel.goto(-250, -200)
 rainbowLabel.goto(0, -200)
 solLabel.goto(250, -200)
 
-egg_turtles = {
+EGG_TURTLES = {
     "Starter": (starterEgg, starterLabel),
     "Normal": (normalEgg, normalLabel),
     "Golden": (goldenEgg, goldenLabel),
@@ -104,14 +104,14 @@ egg_turtles = {
 
 def show_eggs():
     # show all egg turtles
-    for data in egg_turtles.items():
+    for data in EGG_TURTLES.items():
         id, turtles = data # tuples, same as luau, so they split into these two variables
         egg, label = turtles
         egg.st()
         label.write(f"{id}\n({EGG_PRICES[id]} Coins)", align="center", font=SMALL_FONT)
 
 def hide_eggs():
-    for data in egg_turtles.items():
+    for data in EGG_TURTLES.items():
         _, turtles = data
         egg, label = turtles
         egg.ht()

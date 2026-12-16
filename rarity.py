@@ -1,8 +1,9 @@
-# Each pet: (effect type, amount, chance %). Chances within each egg add up to 100.
 from inventory import PETS, inventory
 import random
 
-
+# weight system
+# Each pet: (effect type, amount, chance %)
+# Chances within each egg add up to 100
 # name: (type, value, weight)
 PET_STATS: dict[str, dict[str, tuple[str, float, float]]] = {
     # Starter
@@ -63,15 +64,16 @@ PET_STATS: dict[str, dict[str, tuple[str, float, float]]] = {
 def hatch(egg: str):
     egg_data = PET_STATS[egg]
 
-    # fill the table with the weights for the egg's results
+    # make a list with the weights for each pet inside the egg
     weights: list[float] = []
     for pet in egg_data:
         weight = float(egg_data[pet][2])
         weights.append(weight)
 
-    # randomly pick a pet from the table with the weights we gave it
+    # from the egg data just get the list of all the indexes (pet names)
     pet_names = list(egg_data)
-
+    # randomly pick a pet from the table with the weights we gave it
     pet = random.choices(pet_names, weights=weights)[0]
 
+    #returndat
     return pet
