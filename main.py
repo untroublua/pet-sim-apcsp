@@ -160,6 +160,7 @@ def open_egg(eggID: str):
     wait(2)
     result_writer.clear()
 
+# Egg opening cooldown to prevent queueing problems
 egg_open_debounce = False
 
 for data in eggs.egg_turtles.items():
@@ -168,7 +169,7 @@ for data in eggs.egg_turtles.items():
     def egg_clicked(x, y, id=id):
         # debounce
         global egg_open_debounce
-        if egg_open_debounce: return # we stop the code if the debounce is active
+        if egg_open_debounce: return # we stop the function if the debounce is active
         egg_open_debounce = True
         # bro this id definition is so dumb,
         # i have to declare the argument variable as the one saved outside lol
@@ -179,13 +180,14 @@ for data in eggs.egg_turtles.items():
         price = EGG_PRICES[id]
 
         if coins >= price:
-            # handle coins
+            # take the price amt away from the coins
             coins -= price
             update_coins_display()
 
             open_egg(id)
         else:
-            notenough = f"Not enough coins.. {round(coins/price *100)}% there"
+            # warn the player that they dont have enough coins
+            notenough = "Not enough coins"
             print(notenough)
             message(notenough)
 
