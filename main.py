@@ -2,11 +2,15 @@ from turtle import Turtle, Screen
 from random import randint as rng
 from time import sleep as wait # lol, bro live share is so trash
 
-from fonts import BIG_FONT, MEDIUM_FONT, SMALL_FONT
+from fonts import BIG_FONT, MEDIUM_FONT
+from message import message
+# load eggs
+import eggs
+# load inventory
+import inventory
 from prices import EGG_PRICES
 from rarity import hatch, PET_STATS
-
-screen = Screen()
+from screen import SCREEN
 
 print("Initializing...")
 # init
@@ -16,12 +20,6 @@ currentMenu = "main" # main, shop, inventory
 coins = 0
 coinMulti = 1
 coinsPerClick = 1
-
-# add images
-screen.addshape('cat.png')
-screen.addshape('shop.gif')
-screen.addshape('inventory.png')
-screen.addshape('egg.png')
 
 clicker = Turtle()
 clicker.up()
@@ -35,7 +33,7 @@ coins_display = Turtle()
 coins_display.up()
 coins_display.ht()
 coins_display.speed(0)
-coins_display.goto(-screen.window_width()/2 + 10,0)
+coins_display.goto(-SCREEN.window_width()/2 + 10,0)
 
 # shop ui
 shop_button = Turtle()
@@ -43,7 +41,7 @@ shop_button.up()
 shop_button.speed(0)
 shop_button.shape('shop.gif')
 shop_button.shapesize(2,10)
-shop_button.goto(-screen.window_width()/2 + 60, -20)
+shop_button.goto(-SCREEN.window_width()/2 + 60, -20)
 
 # inventory ui
 inventory_button = Turtle()
@@ -51,7 +49,7 @@ inventory_button.up()
 inventory_button.speed(0)
 inventory_button.shape('inventory.png')
 inventory_button.shapesize(2,10)
-inventory_button.goto(-screen.window_width()/2 + 110, -80)
+inventory_button.goto(-SCREEN.window_width()/2 + 110, -80)
 
 # opening anim image
 opening_img = Turtle()
@@ -68,19 +66,9 @@ result_writer.setx(-40)
 
 
 #status text turtle
-status_writer = Turtle()
-status_writer.up()
-status_writer.ht()
-status_writer.goto(-40, -300)
-# load eggs
-import eggs
-# load inventory
-import inventory
 
 # UI
-def message(text: str):
-    status_writer.write(text, True, "left", MEDIUM_FONT)
-    screen.ontimer(status_writer.clear, 5000)
+
 def update_coins_display(): # update the amount of coins you have
     coins_display.clear()
     coins_display.write(f"coins: {int(coins)}", font=MEDIUM_FONT)
@@ -118,7 +106,7 @@ OPENING_ANIM_RANGE = 20
 # Opening eggs
 def wait_for_hatch(): # hatch reference?????? durrrrrrrr why am i working with this guy bro ;-; why am i working with u bru ;--------------;
     opening_img.st()
-    for i in range(40):
+    for i in range(30):
         # print("Hatching.")
         xOffset, yOffset = 0,0
         if i < 10:
@@ -238,7 +226,7 @@ inventory_button.onclick(inventory_button_click)
 update_coins_display()
 update_display()
 
-# screen.tracer(0)
+# SCREEN.tracer(0)
 
 # clicker.goto(200,200)
 def spin():
@@ -250,10 +238,8 @@ def spin():
         clicker.ht()
 
     # it calls itself over and over
-    screen.ontimer(spin, 50)
-
-# calls this function after this many milliseconds
-screen.ontimer(spin, 50)
+    SCREEN.ontimer(spin, 50)
+SCREEN.ontimer(spin, 50) # calls this function after this many milliseconds
 
 print("Loaded")
 message("Game Loaded!\nClick the pet in the middle to gain coins!")
@@ -261,4 +247,4 @@ message("Game Loaded!\nClick the pet in the middle to gain coins!")
 # boughto ;-; ;-; ;-; ;---------;
 
 
-screen.mainloop()
+SCREEN.mainloop()
